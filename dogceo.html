@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog Search</title>
+</head>
+<body>
+    <div id="images"></div><br>
+
+    <input type="text" id="inp" placeholder="Enter breed">
+    <input type="number" id="num" placeholder="Enter number">
+    <button onclick="searchDog()">Search</button>
+
+    <script>
+        function searchDog() {
+            let breed = document.getElementById("inp").value;
+            let num = document.getElementById("num").value;
+
+            fetch(`https://dog.ceo/api/breed/${breed}/images/random/${num}`)
+                .then(res => res.json())
+                .then(data => {
+                    let container = document.getElementById("images");
+                    container.innerHTML = ""; 
+                    data.message.forEach(url => {
+                        let img = document.createElement("img");
+                        img.src = url;
+                        img.style.height = "200px";
+                        img.style.margin = "10px";
+                        container.appendChild(img);
+                    });
+                })
+                .catch(err => {
+                    console.log(err);
+                    alert("Breed not found!");
+                });
+        }
+    </script>
+</body>
+</html>

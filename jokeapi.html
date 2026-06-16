@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Joke API</title>
+</head>
+<body>
+
+    <h2> Joke </h2>
+
+    <button onclick="getJoke()"> Joke</button>
+
+    <p id="joke"></p>
+
+    <script>
+
+        function getJoke(){
+
+            fetch("https://v2.jokeapi.dev/joke/Any")
+            .then(res => res.json())
+            .then(data => {
+
+                if(data.type == "single"){
+
+                    document.getElementById("joke").innerHTML = data.joke;
+
+                }
+                else{
+
+                    document.getElementById("joke").innerHTML =
+                    data.setup + "<br><br>" + data.delivery;
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+</body>
+</html>
